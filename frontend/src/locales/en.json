@@ -1,0 +1,124 @@
+{
+  "nav": {
+    "menu": {
+      "close": "Close menu",
+      "open": "Open menu"
+    },
+    "header": {
+      "name": "React starter"
+    },
+    "actions": {
+      "search": "Search",
+      "userProfile": "User profile",
+      "appSwitcher": "App switcher"
+    },
+    "sideNav": {
+      "ariaLabel": "Side navigation"
+    }
+  },
+  "footer": {
+    "title": "Footer",
+    "copyright": "Copyright IBM 2025, 2026"
+  },
+  "profile": {
+    "settings": {
+      "complementMenuTheme": "Invert menu theme"
+    }
+  },
+  "commonHeader": {
+    "logoAlt": "fed-at-ibm logo"
+  },
+  "routes": {
+    "dashboard": "Dashboard",
+    "link1": "Link 1",
+    "link2": "Link 2",
+    "link3": "Link 3",
+    "link4": "Link 4",
+    "link4": {
+      "subLink1": "Sub-link 1",
+      "subLink2": "Sub-link 2",
+      "subLink3": "Sub-link 3"
+    },
+    "contractUpload": "Contract Upload",
+    "gettingStarted": {
+      "how": "How does this work",
+      "upToDate": "Keeping this up to date",
+      "report": "Report problems"
+    },
+    "github": "GitHub"
+  },
+  "dashboard": {
+    "loading": "Loading dashboard page...",
+    "title": "Dashboard",
+    "numberTiles": {
+      "activeUsers": "Active users"
+    },
+    "urlParameters": {
+      "title": "URL parameters example",
+      "greeting": "Hello {{name}}! 👋",
+      "description": "This shows how you can retrieve both path and query parameters from the URL.",
+      "tryAccessing": "Try accessing:",
+      "pathParameter": "Path parameter detected (id):",
+      "queryParameterQ": "Query parameter detected (q):",
+      "queryParameterName": "Query parameter detected (name):"
+    }
+  },
+  "notFound": {
+    "loading": "Loading error page...",
+    "title": "Page not found",
+    "description": "This is not the page you were looking for.",
+    "routeNotRecognized": "The route '{{pathname}}' is not recognised.",
+    "maintainer": "Maintained by fed-at-ibm, a chapter of the OIC."
+  },
+  "placeholder": {
+    "loading": "Loading placeholder page...",
+    "title": "This page is not ready yet",
+    "description1": "Generally not a good idea to have pages under construction.",
+    "description2": "This page is here to help demonstrate the global navigation.",
+    "routeInfo": "You are at the location served from route '{{pathname}}'.",
+    "maintainer": "Maintained by fed-at-ibm, a chapter of the OIC."
+  },
+  "welcomeHeader": {
+    "title": "Welcome to the Carbon React starter",
+    "description1": "This is a boilerplate and a living guide for building React applications with the Carbon Design System. Customise it as needed.",
+    "maintainer": "Maintained by fed-at-ibm, a chapter of the OIC.",
+    "button": {
+      "useTemplate": "Use this template"
+    }
+  },
+  "welcome": {
+    "run": {
+      "heading": "Run the template",
+      "nodeRequirement": "Requires Node v.24"
+    },
+    "about": {
+      "heading": "What is this?",
+      "purpose": {
+        "title": "Purpose",
+        "description": "This repository helps you get started with the Carbon Design System in React. It saves time by providing a pre-configured base for new projects."
+      },
+      "consistency": {
+        "title": "Stay consistent",
+        "description": "Use this as a reference to stay aligned with IBM Design standards. Flexible to adapt, yet consistent in user experience."
+      },
+      "customize": {
+        "title": "Customise",
+        "description": "Treat this as a starting point and guide, not a rigid framework. Adapt it to your requirements or use it as inspiration."
+      }
+    },
+    "features": {
+      "heading": "Features"
+    },
+    "fetching": {
+      "heading": "An example of data fetching",
+      "intro": "Below is a dynamically fetched message from an external API endpoint. This showcases how to perform data fetching while keeping components clean and separating network logic. Here is how it works:",
+      "uiLayer": "UI layer",
+      "uiLayerDesc": "PostComponent.jsx manages React state and renders the data using Carbon Design components",
+      "apiLayer": "API layer",
+      "apiLayerDesc": "Client-side functions in api/message.js handle HTTP requests to our Express backend",
+      "serviceLayer": "Service layer",
+      "serviceLayerDesc": "Server-side handlers in service/postHandlers.js proxy requests to external APIs.",
+      "summary": "This pattern keeps your components focused on presentation while centralizing data fetching logic for reusability and testability."
+    }
+  }
+}

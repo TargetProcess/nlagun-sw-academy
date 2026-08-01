@@ -1,0 +1,377 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Build Task Readiness Review</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1f2328;
+    background: #fff;
+    padding: 32px 16px 48px;
+  }
+  .page { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .meta { font-size: 12px; color: #57606a; margin-bottom: 28px; }
+  h2 { font-size: 16px; font-weight: 700; margin: 32px 0 10px; border-bottom: 2px solid #e5e7eb; padding-bottom: 6px; }
+  h3 { font-size: 14px; font-weight: 700; margin: 20px 0 6px; color: #1f2328; }
+  p { margin-bottom: 10px; }
+  ul { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 4px; }
+  code {
+    font-family: "Consolas", "Menlo", monospace;
+    font-size: 12px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  /* Summary row */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .summary-card {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .summary-card .label { font-size: 11px; color: #57606a; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 4px; }
+  .summary-card .value { font-size: 22px; font-weight: 700; }
+  .value.green { color: #1a7f37; }
+  .value.amber { color: #9a6700; }
+  .value.red { color: #cf222e; }
+
+  /* Status badges */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    vertical-align: middle;
+    margin-left: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .badge-ready { background: #d1f0da; color: #1a7f37; }
+  .badge-refine { background: #ffd8b5; color: #9a6700; }
+  .badge-gap { background: #ffd8b5; color: #9a6700; }
+  .badge-block { background: #ffd8b5; color: #9a6700; }
+
+  /* Task table */
+  table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px; }
+  th {
+    background: #f7f8fa;
+    text-align: left;
+    padding: 7px 10px;
+    border: 1px solid #e5e7eb;
+    font-weight: 600;
+    font-size: 12px;
+    color: #57606a;
+  }
+  td { padding: 7px 10px; border: 1px solid #e5e7eb; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .tick { color: #1a7f37; font-weight: 700; }
+  .cross { color: #9a6700; font-weight: 700; }
+
+  /* Diff blocks */
+  .diff-block {
+    background: #f7f8fa;
+    border-left: 3px solid #e5e7eb;
+    border-radius: 0 4px 4px 0;
+    padding: 10px 14px;
+    margin: 10px 0 16px;
+    font-size: 13px;
+  }
+  .diff-block .before { color: #cf222e; }
+  .diff-block .after  { color: #1a7f37; }
+  .diff-block .note   { color: #57606a; font-style: italic; }
+
+  /* Section divider */
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 28px 0; }
+
+  .footer {
+    margin-top: 48px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    font-size: 11px;
+    color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>Build Task Readiness Review</h1>
+  <div class="meta">Reviewed: tasks.md · Source docs: plan.md, feature-spec.md, architecture.md, design.md · Slice: Upload + Queue Entry (Phase 1)</div>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="label">Tasks reviewed</div>
+      <div class="value">11</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">Ready to generate</div>
+      <div class="value green">8</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">Need refinement</div>
+      <div class="value amber">3</div>
+    </div>
+  </div>
+
+  
+  <h2>1 — What Is Ready</h2>
+
+  <p>The tasks file is substantially well-formed. Eight of eleven tasks can proceed to code generation without changes.</p>
+
+  <h3>1.1 Derivation from plan.md</h3>
+  <p>Every task traces directly to at least one section of <code>plan.md</code>. The scope declaration at the top of <code>tasks.md</code> correctly mirrors the "Phase 1 — Upload and Queue Entry" boundary defined in <code>design.md §1.3</code> and <code>plan.md §3.2</code>. No tasks stray outside this slice.</p>
+
+  <h3>1.2 Expected outputs — all tasks have them</h3>
+  <p>Every task carries a clearly stated "Expected output" paragraph that describes the observable artefact (running server, SQLite file with tables, directory on disk, registered route, handler behaviour, structured error responses).</p>
+
+  <h3>1.3 Completion criteria — all tasks have them</h3>
+  <p>All eleven tasks include explicit, checkable completion criteria. The criteria are behavioural, not process-based ("SQLite file is created", "HTTP 413 is returned", "INFO log line appears in stdout") — they can drive both manual spot-checks and automated test assertions.</p>
+
+  <h3>1.4 Dependency graph</h3>
+  <p>The dependency chain is stated and internally consistent for both the backend and frontend sub-chains. No circular dependencies. Both the linear list form and the ASCII diagram for the frontend are present.</p>
+
+  <h3>1.5 Deferred scope</h3>
+  <p>The "Not covered in this file" declaration at the top correctly excludes report generation, risk simulation, finding review, the status/polling endpoint, the report endpoint, the decision endpoint, authentication, and deployment. None of those features leak into any task body.</p>
+
+  <h3>1.6 Per-task assessment</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Task</th>
+        <th>Title</th>
+        <th>Output</th>
+        <th>Criteria</th>
+        <th>Plan trace</th>
+        <th>Design trace</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>TASK-01</td>
+        <td>Express entry point</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td><span class="badge badge-ready">Ready</span></td>
+      </tr>
+      <tr>
+        <td>TASK-02</td>
+        <td>SQLite schema init</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td><span class="badge badge-ready">Ready</span></td>
+      </tr>
+      <tr>
+        <td>TASK-03</td>
+        <td>File store directory</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td><span class="badge badge-ready">Ready</span></td>
+      </tr>
+      <tr>
+        <td>TASK-04</td>
+        <td>Register POST /contracts route</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="cross">△</td>
+        <td><span class="badge badge-refine">Refine</span></td>
+      </tr>
+      <tr>
+        <td>TASK-05</td>
+        <td>Upload handler</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td><span class="badge badge-ready">Ready</span></td>
+      </tr>
+      <tr>
+        <td>TASK-06</td>
+        <td>Structured error responses</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td><span class="badge badge-ready">Ready</span></td>
+      </tr>
+      <tr>
+        <td>TASK-FE-01</td>
+        <td>React scaffold + routing shell</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="cross">△</td>
+        <td><span class="badge badge-refine">Refine</span></td>
+      </tr>
+      <tr>
+        <td>TASK-FE-02</td>
+        <td>Upload form component</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td><span class="badge badge-ready">Ready</span></td>
+      </tr>
+      <tr>
+        <td>TASK-FE-03</td>
+        <td>Client-side validation</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td><span class="badge badge-ready">Ready</span></td>
+      </tr>
+      <tr>
+        <td>TASK-FE-04</td>
+        <td>Submit upload + queue entry</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td><span class="badge badge-ready">Ready</span></td>
+      </tr>
+      <tr>
+        <td>TASK-FE-05</td>
+        <td>Poll for status + update queue</td>
+        <td class="tick">✓</td>
+        <td class="tick">✓</td>
+        <td class="cross">△</td>
+        <td class="tick">✓</td>
+        <td><span class="badge badge-refine">Refine</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  
+  <h2>2 — What Needs Refinement</h2>
+
+  <p>Three tasks have gaps that will either cause an implementation ambiguity or a silent dependency on an unresolved architectural decision.</p>
+
+  
+  <h3>Issue 1 — TASK-04: V-4 extension check described in two conflicting places</h3>
+  <p>
+    TASK-04 instructs the implementer to "configure the multer file size limit to 10 MB — this enforces the server-side V-5 re-check." It does not mention V-4 (extension check). Yet TASK-05 says "By the time the handler runs, multer has already written the file to disk" and then instructs the extension check (V-4) inside the handler body — after the write.
+  </p>
+  <p>
+    <strong>Problem:</strong> <code>design.md §2.3 V-4</code> states "Reject with HTTP 400; <em>do not write to disk</em>." Multer writes the file to disk before the handler body executes. If the extension check happens inside the handler (TASK-05), the file is already on disk at that point, which contradicts the spec. TASK-04 should instruct adding a multer <code>fileFilter</code> callback to perform the V-4 check <em>before</em> multer writes anything, so the reject happens without a disk write (and without requiring the TASK-05 cleanup path for this case).
+  </p>
+  <p>
+    The current split also means TASK-05's V-4 cleanup path (delete the written file on bad extension) is technically redundant if TASK-04 uses <code>fileFilter</code> — but TASK-05 implements it as if it is the primary control. This will confuse a code generator.
+  </p>
+
+  
+  <h3>Issue 2 — TASK-FE-01: Build toolchain and static-serve path are unspecified</h3>
+  <p>
+    TASK-FE-01 says "Initialise a React project (e.g., with Vite or Create React App)" and "Configure the build output directory to match the path the API server serves static assets from." The API server task (TASK-01) does not specify what that path is — it only says "serve compiled React SPA as static assets." Neither task names the actual directory string (e.g., <code>client/dist</code>, <code>public</code>, <code>build</code>).
+  </p>
+  <p>
+    <strong>Problem:</strong> A code generator given both tasks independently will choose different directory names and produce a mismatch. The path must be stated once — either in TASK-01 or TASK-FE-01 — and the other task must reference it explicitly. Additionally, the choice of Vite vs CRA has a build-output implication (<code>dist/</code> vs <code>build/</code>); if it is not decided here it will be decided at random during generation.
+  </p>
+
+  
+  <h3>Issue 3 — TASK-FE-05: The unresolved AR-2 decision (polling vs. SSE) is deferred into the task, but the backend status endpoint it depends on is never defined in this task file</h3>
+  <p>
+    TASK-FE-05 instructs the implementer to choose between polling and SSE, but:
+  </p>
+  <ul>
+    <li>The backend endpoint being polled (e.g., <code>GET /contracts/:id</code> or <code>GET /contracts</code>) is not defined anywhere in this task file. There is no backend task in this slice that creates the status endpoint.</li>
+    <li>The completion criterion "Within ≤ 1 second of the server updating the contract to Processing, the queue entry label changes" cannot be verified against this task file alone — it requires the backend to have updated the status to <code>Processing</code>, which happens in Phase 2 (the simulation trigger), which is explicitly out of scope for this slice.</li>
+    <li>The dependency line "<code>TASK-05 (backend status must be queryable; polling endpoint or SSE endpoint must exist)</code>" acknowledges this but refers to a non-existent task. TASK-05 creates the upload handler; it does not create a status endpoint.</li>
+  </ul>
+  <p>
+    <strong>Problem:</strong> TASK-FE-05 is partially outside the Phase 1 slice boundary. The frontend scaffolding of the polling/SSE mechanism belongs here (the wiring, the interval management, the state update), but the full round-trip criteria cannot be validated within this slice. The task should be split or its completion criteria should be scoped to what is achievable in Phase 1 (e.g., the mechanism is wired; the <code>Pending</code> state is correctly displayed from the 201 response; the polling loop starts but the <code>Processing</code> → <code>Complete</code> transition criteria move to the Phase 2 task file).
+  </p>
+
+  
+  <h2>3 — Suggested Edits Before Code Generation</h2>
+
+  <h3>Edit A — TASK-04: Separate V-4 from V-5; add multer fileFilter</h3>
+  <div class="diff-block">
+    <p class="before">Current text (TASK-04, Implementation notes):</p>
+    <p>"Configure the multer file size limit to 10 MB — this enforces the server-side V-5 re-check. When multer rejects an oversized file, return HTTP 413 with a structured error body."</p>
+    <br />
+    <p class="after">Replace with:</p>
+    <p>"Configure multer with two options:<br />
+    (1) <strong>fileFilter</strong>: before writing anything to disk, extract the extension from <code>file.originalname</code> (case-insensitive). If the extension is not <code>.pdf</code> or <code>.docx</code>, call <code>cb(new Error('INVALID_EXTENSION'))</code> — multer will abort and no file is written. This satisfies V-4 (<code>design.md §2.3</code>) and the 'do not write to disk' constraint.<br />
+    (2) <strong>limits.fileSize</strong>: set to <code>10 * 1024 * 1024</code> bytes. Multer will emit a <code>LIMIT_FILE_SIZE</code> error before writing; handled in TASK-06."</p>
+    <br />
+    <p class="note">Update the completion criterion in TASK-04 accordingly: "A request with an unsupported extension returns HTTP 400 before multer writes any file to disk."</p>
+    <br />
+    <p class="note">Consequential edit to TASK-05: Remove the V-4 check and the file-delete cleanup for the extension case from the handler body. The handler only needs the null-file guard and the INSERT try/catch (partial-file cleanup for DB failure remains). Add a note: "Extension rejection is handled upstream in the multer fileFilter (TASK-04)."</p>
+  </div>
+
+  <h3>Edit B — TASK-01 + TASK-FE-01: Decide and name the static assets path</h3>
+  <div class="diff-block">
+    <p class="before">Current gap: neither task names the static asset directory.</p>
+    <br />
+    <p class="after">Add to TASK-01, Implementation notes:</p>
+    <p>"Configure Express to serve static assets from <code>./client/dist</code> (relative to <code>process.cwd()</code>) using <code>express.static</code>. This path is the convention for a Vite-built React project located at <code>client/</code>. If using Create React App, the path is <code>./client/build</code> — choose one and use it consistently with TASK-FE-01."</p>
+    <br />
+    <p class="after">Add to TASK-FE-01, Implementation notes:</p>
+    <p>"Use Vite as the build tool. The default output directory is <code>dist/</code>. Place the React project under <code>client/</code> in the repository root so the compiled output lands at <code>client/dist/</code> — the path configured in TASK-01 for <code>express.static</code>."</p>
+    <br />
+    <p class="note">Update the TASK-FE-01 completion criterion to read: "Running <code>npm run build</code> from <code>client/</code> produces assets at <code>client/dist/</code>; starting the API server and opening the root URL in a browser returns the React root."</p>
+  </div>
+
+  <h3>Edit C — TASK-FE-05: Split completion criteria by what is in-scope for Phase 1</h3>
+  <div class="diff-block">
+    <p class="before">Current state: three of the six completion criteria require the backend simulation to have run (Processing + Complete transitions), which is out of scope for this slice.</p>
+    <br />
+    <p class="after">Move these criteria out of TASK-FE-05 into a note / "deferred to Phase 2 task file":</p>
+    <ul>
+      <li>"Within ≤ 1 second of the server updating the contract to Processing, the queue entry label changes to Processing."</li>
+      <li>"Within ≤ 1 second of the server updating the contract to Complete, the queue entry label changes to Complete and the report link becomes active."</li>
+      <li>"The Processing state is visible for 2–5 seconds before transitioning to Complete."</li>
+    </ul>
+    <br />
+    <p class="after">Keep in TASK-FE-05 (Phase 1 verifiable):</p>
+    <ul>
+      <li>"After upload, the queue entry shows Pending immediately (from TASK-FE-04 response)."</li>
+      <li>"Polling (or SSE) is initialised for contracts not yet in Complete status; mechanism and interval are consistent with AR-2 decision."</li>
+      <li>"Polling stops for a contract once it reaches Complete; no further requests are issued for that contract." <em>(can be verified by mocking a Complete response)</em></li>
+      <li>"No page reload is required at any point."</li>
+    </ul>
+    <br />
+    <p class="after">Fix the dependency line:</p>
+    <p>Change "<code>TASK-05 (backend status must be queryable; polling endpoint or SSE endpoint must exist)</code>" to "<code>TASK-FE-04 (contract id from upload response is required to construct the polling URL)</code>. Note: the backend status endpoint is defined in the Phase 2 task file; for Phase 1 testing, mock the endpoint response or stub it locally."</p>
+    <br />
+    <p class="note">Also resolve AR-2 now. Add a one-line decision at the top of TASK-FE-05: "Mechanism decision (AR-2): use short-interval polling at 500 ms. SSE is deferred. This decision also constrains the backend Phase 2 task file." This removes the ambiguity from the implementation task itself.</p>
+  </div>
+
+  <hr />
+
+  <h3>Minor observations (no blocking impact)</h3>
+  <ul>
+    <li><strong>TASK-02 — ID type ambiguity:</strong> The note "(or UUID text — choose one and document it)" in the <code>id</code> field definition is appropriate, but the choice should be made before generation begins. SQLite auto-increment integer is the simpler default; if UUID is chosen, a generator library dependency appears. Recommend adding a one-line decision: "Use <code>INTEGER PRIMARY KEY AUTOINCREMENT</code>."</li>
+    <li><strong>TASK-05 — response field naming:</strong> The task says respond with <code>id, file_name, upload_timestamp, status</code>. <code>design.md §1.5</code> uses <code>id, name, timestamp, status</code>. Either casing is fine, but the field names in the 201 response body should be stated once and matched by TASK-FE-04 which reads the same fields. The current mismatch (<code>file_name</code> vs <code>name</code>, <code>upload_timestamp</code> vs <code>timestamp</code>) will cause a silent frontend bug. Recommend aligning both tasks to the same explicit contract: <code>{ id, file_name, upload_timestamp, status }</code> (the more self-descriptive form), and update the TASK-FE-04 parser notes to match.</li>
+    <li><strong>TASK-FE-03 — error message typo:</strong> The mandated message "You have reach file limit, only files lower or equal to 10MB supported" contains a grammatical error (<em>reach</em> instead of <em>reached</em>). This is deliberately copied verbatim from <code>feature-spec.md NFR-8</code> and <code>design.md §2.3 V-2</code>. The tasks correctly preserve the exact string. No change needed in tasks.md — if the team wants to fix the typo, it must be corrected upstream in feature-spec.md first.</li>
+    <li><strong>TASK-06 — error shape undefined:</strong> The task says "Define a consistent JSON error shape" and gives an example <code>{"error":{"code":"…","message":"…"}}</code>. The example is good, but it is presented as illustrative. Recommend promoting it to normative: "The error response body <strong>must</strong> use the shape <code>{"error":{"code":"&lt;string&gt;","message":"&lt;string&gt;"}}</code>. Define the allowed <code>code</code> values: <code>INVALID_FILE_TYPE</code>, <code>FILE_TOO_LARGE</code>, <code>UPLOAD_FAILED</code>."</li>
+  </ul>
+
+  <div class="footer">Made with IBM Bob</div>
+</div>
+</body>
+</html>
